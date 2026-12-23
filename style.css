@@ -1,0 +1,185 @@
+:root{--preto:#070709;--carvao:#141318;--marfim:#e6dfd3;--pedra:#9c968e;--latao:#b8924a;--sangue:#5c1419;--t:Cinzel,Georgia,serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden}
+body{background:var(--preto);color:var(--marfim);font:500 clamp(1.125rem,1.05rem + .3vw,1.25rem)/1.7 "Cormorant Garamond",Georgia,serif;overflow-x:hidden;overflow-wrap:break-word}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marfim);outline-offset:3px}
+h1,h2,h3,summary{font-family:var(--t);line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(1.7rem,1.2rem + 2.4vw,3rem);margin-bottom:28px}
+h3{font-size:1.2rem;margin-bottom:12px}
+.topo{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:68px;padding:env(safe-area-inset-top) max(14px,3vw) 0;background:var(--preto);border-bottom:2px solid var(--sangue)}
+.marca{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;text-decoration:none;line-height:1.2}
+.marca img{flex:none;width:44px;height:44px}
+.marca strong{display:block;font:700 clamp(.75rem,3.3vw,1rem) var(--t);color:var(--latao)}
+.marca small{display:block;font-size:clamp(.65rem,2.6vw,.8rem);color:var(--pedra)}
+.menu-btn{flex:none;width:48px;height:48px;display:grid;place-content:center;gap:7px;background:none;border:1px solid var(--latao)}
+.menu-btn i{width:22px;height:1px;background:var(--marfim)}
+nav{display:flex;flex-direction:column}
+nav>a:not(.btn){display:flex;align-items:center;min-height:48px;text-decoration:none}
+.js nav{position:fixed;inset:calc(68px + env(safe-area-inset-top)) 0 0;padding:20px 24px calc(32px + env(safe-area-inset-bottom));background:var(--preto);overflow-y:auto;visibility:hidden}
+.js nav.aberto{visibility:visible}
+html:not(.js) .menu-btn{display:none}
+html:not(.js) .topo{position:static;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:1px solid var(--latao);font:700 .9rem var(--t);text-decoration:none;text-align:center}
+.btn:hover{background:var(--sangue)}
+.btn.cheio{background:var(--latao);color:var(--preto)}
+.btn.cheio:hover{background:var(--marfim)}
+.hero{min-height:85svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 20px 48px;text-align:center;background:radial-gradient(circle at 50% 25%,var(--sangue),var(--preto) 68%)}
+.hero img{width:min(80vw,40svh,420px);height:auto;object-fit:contain}
+.lema{font-style:italic;color:var(--latao)}
+h1{font-size:clamp(2.1rem,9vw,5.4rem);font-weight:900;max-width:14ch}
+h1 span{display:block;font-size:max(1rem,.28em);font-weight:500;margin-top:12px}
+.acoes{display:flex;flex-direction:column;gap:12px;align-self:stretch;margin-top:12px}
+.faixa{overflow:hidden;background:var(--sangue);border-block:1px solid var(--latao);padding:10px 0}
+.faixa div{display:flex;width:max-content;animation:correr 180s linear infinite}
+.faixa span{font:700 .9rem var(--t);padding-inline:24px;white-space:nowrap}
+.faixa span::after{content:"✠";margin-left:48px;color:var(--latao)}
+@keyframes correr{to{transform:translateX(-50%)}}
+.pilares{list-style:none;display:grid;text-align:center;color:var(--pedra);background:var(--carvao)}
+.pilares li{padding:24px 20px;border-bottom:1px solid var(--sangue)}
+.pilares strong{display:block;font:700 1.05rem var(--t);color:var(--latao)}
+.bloco{max-width:1200px;margin:0 auto;padding:clamp(56px,9vw,112px) 20px}
+.prosa{max-width:66ch}
+.prosa p{margin-bottom:1.1em}
+.grade{display:grid;gap:18px}
+.grade article{display:flex;flex-direction:column;min-width:0;padding:28px 22px;background:var(--carvao);border-top:4px solid var(--sangue)}
+.grade b{font:900 3rem var(--t);color:var(--latao);margin-bottom:16px}
+.grade p{margin-bottom:20px}
+.grade .link{margin-top:auto}
+.link{display:inline-flex;align-items:center;min-height:48px;color:var(--latao)}
+.nota{margin-top:24px;font-style:italic;color:var(--pedra)}
+.destaque{max-width:none;text-align:center;background:linear-gradient(var(--sangue),var(--preto))}
+.destaque .prosa{margin-inline:auto}
+.destaque .btn{width:100%}
+.redes{display:flex;justify-content:center;gap:28px;margin-top:16px}
+.redes a{display:inline-flex;align-items:center;min-height:48px}
+details{border-bottom:1px solid var(--sangue)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--latao);font-size:1.6rem}
+details[open] summary{color:var(--latao)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;max-width:70ch}
+.lista{counter-reset:c}
+.lista summary{counter-increment:c;justify-content:flex-start;font-size:clamp(1.05rem,.9rem + 1vw,1.6rem)}
+.lista summary::before{display:none}
+.lista summary::after{margin-left:auto}
+footer{display:grid;gap:32px;padding:48px 20px calc(104px + env(safe-area-inset-bottom));border-top:2px solid var(--sangue);color:var(--pedra)}
+footer h2{font-size:1rem;color:var(--latao);margin-bottom:8px}
+footer div>a{display:flex;align-items:center;min-height:44px}
+.flutua{position:fixed;z-index:30;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--sangue);border:1px solid var(--latao)}
+.flutua.oculto{visibility:hidden}
+@media(min-width:700px){.acoes{flex-direction:row;align-self:center}.destaque .btn{width:auto}.grade,.pilares,footer{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.duas{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}.grade,.pilares,footer{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1280px){.menu-btn{display:none}nav,.js nav{position:static;visibility:visible;flex-direction:row;align-items:center;gap:16px;padding:0;overflow:visible;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faixa div{animation:none}}
+
+@media(max-width:699px){
+  body{font-size:clamp(1.05rem,4.6vw,1.15rem);line-height:1.62}
+  .topo{min-height:68px;padding:env(safe-area-inset-top) 12px 0}
+  .marca{gap:8px}
+  .marca img{width:40px;height:40px}
+  .marca strong{font-size:.72rem}
+  .marca small{max-width:18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .js nav{inset:calc(68px + env(safe-area-inset-top)) 0 0;padding:12px 16px calc(24px + env(safe-area-inset-bottom));gap:0}
+  .js nav.aberto{box-shadow:0 18px 30px rgba(0,0,0,.45)}
+  nav>a:not(.btn){min-height:56px;padding:8px 12px;border-bottom:1px solid rgba(184,146,74,.22);font-family:var(--t);font-size:.82rem}
+  nav>.btn{width:100%;margin-top:14px}
+  .hero{min-height:calc(100svh - 68px);padding:26px 16px 40px;gap:12px}
+  .hero img{width:min(68vw,280px)}
+  .lema{font-size:.9rem}
+  h1{font-size:clamp(2rem,10.8vw,3.2rem);line-height:1.08}
+  h1 span{font-size:.28em;margin-top:10px}
+  .assina{font-size:.92rem}
+  .acoes{width:100%;gap:10px}
+  .acoes .btn{width:100%;min-height:56px}
+  .faixa{padding:8px 0}
+  .pilares li{padding:20px 16px}
+  .bloco{padding:56px 16px}
+  .bloco::before{top:-20px;width:40px;height:40px;outline-width:3px}
+  h2{font-size:clamp(1.65rem,8vw,2.25rem);margin-bottom:22px}
+  .grade{gap:12px}
+  .grade article{padding:24px 18px}
+  .grade b{font-size:2.5rem}
+  .grade .link{width:100%;justify-content:center;border:1px solid rgba(184,146,74,.45)}
+  .destaque .btn{min-height:56px}
+  summary{min-height:64px;padding:14px 0}
+  .lista summary{font-size:.98rem}
+  .faq summary{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.05rem;font-weight:700}
+  footer{gap:24px;padding:40px 16px calc(92px + env(safe-area-inset-bottom))}
+  footer div>a{min-height:48px}
+  .flutua{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:56px;height:56px}
+}
+
+@media(max-width:370px){
+  .marca small{display:none}
+  .marca strong{font-size:.68rem}
+  .hero img{width:min(62vw,220px)}
+  h1{font-size:1.9rem}
+  .btn{padding-inline:14px;font-size:.82rem}
+  .bloco{padding-inline:14px}
+}
+
+@media(max-height:560px) and (orientation:landscape){
+  .hero{min-height:auto;padding-block:24px}
+  .hero img{width:170px}
+  h1{font-size:2.2rem}
+  .js nav{padding-top:8px}
+  nav>a:not(.btn){min-height:48px}
+}
+
+/* Delimitação das seções */
+.bloco{position:relative;max-width:none;padding:clamp(72px,9vw,120px) max(22px,calc((100% - 1160px)/2));border-top:1px solid var(--latao);background:var(--preto)}
+#sacerdote,#dominios,#codice,#acesso{background:var(--carvao)}
+.bloco::before{content:"✠";position:absolute;top:-23px;left:50%;transform:translateX(-50%);width:46px;height:46px;display:grid;place-items:center;background:var(--preto);border:1px solid var(--latao);outline:4px solid var(--sangue);color:var(--latao);font-size:1.3rem}
+.bloco>h2{color:var(--latao)}
+.bloco>h2::after{content:"";display:block;width:64px;height:3px;margin-top:16px;background:var(--sangue);border-bottom:1px solid var(--latao)}
+.destaque{background:linear-gradient(var(--sangue),var(--preto))}
+#acesso.destaque{background:linear-gradient(var(--carvao),var(--sangue))}
+.destaque>h2::after{margin-inline:auto}
+#dominios .grade article{background:var(--preto);border:1px solid rgba(184,146,74,.4);border-top:4px solid var(--latao)}
+.lista,#faq .faq{border:1px solid rgba(184,146,74,.4);background:var(--preto);padding-inline:clamp(16px,3vw,32px)}
+#faq .faq{background:var(--carvao)}
+.lista details:last-child,.faq details:last-child{border-bottom:0}
+.pilares li{border-inline:1px solid rgba(184,146,74,.18)}
+footer{border-top:1px solid var(--latao);background:var(--preto)}
+
+/* Retrato do sacerdote */
+.retrato img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 32px;border:1px solid var(--latao);outline:4px solid var(--sangue)}
+
+/* Logo da seção O Templo */
+.templo-cabecalho img{display:block;width:min(100%,280px);height:auto;margin:28px auto 32px}
+
+/* Área dos adeptos */
+.adeptos-grade{display:grid;gap:22px;margin-top:30px}
+.adepto-card{display:grid;grid-template-columns:minmax(180px,280px) 1fr;align-items:center;gap:32px;padding:20px;background:var(--preto);border:1px solid rgba(184,146,74,.45);border-top:4px solid var(--latao)}
+.adepto-card img{display:block;width:100%;height:320px;object-fit:cover;object-position:center top;border:1px solid var(--latao);outline:3px solid var(--sangue)}
+.adepto-card div{max-width:62ch}
+.adepto-card p{margin:12px 0 20px}
+.adepto-cargo{display:block;margin-bottom:8px;color:var(--latao);font:700 .78rem var(--t);text-transform:uppercase;letter-spacing:.08em}
+.pagina-titulo{font-size:clamp(2.2rem,8vw,5rem)}
+.perfil-adepto{grid-template-columns:minmax(280px,520px) minmax(0,1.5fr)}
+.perfil-nome{font-size:clamp(2.2rem,6vw,4.6rem);margin-bottom:22px}
+.grupo-adeptos{margin-top:56px}
+.grupo-adeptos>h2{font-size:clamp(1.4rem,4vw,2.2rem);color:var(--latao)}
+.grupo-adeptos>h2::after{content:"";display:block;width:48px;height:2px;margin-top:12px;background:var(--sangue)}
+.grupo-vazio{max-width:62ch;padding:24px;border:1px solid rgba(184,146,74,.35);color:var(--pedra);font-style:italic}
+
+@media(max-width:699px){
+  .adepto-card{grid-template-columns:1fr;gap:20px;padding:14px}
+  .adepto-card img{height:min(72vw,360px)}
+  .adepto-card .btn{width:100%}
+}
+
+/* Ajustes da nova estrutura */
+[hidden]{display:none!important}
+.faixa div{animation-duration:50s}
+.grade.tres{margin-top:32px}
+.grade h3{color:var(--latao)}
+#fundamento .grade article{background:var(--carvao)}
+.adepto-card img.selo{height:240px;object-fit:contain;border:0;outline:0}
+.acoes-linha{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+@media(min-width:700px){.grade.tres{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grade.tres{grid-template-columns:repeat(3,1fr)}#sacerdote .retrato{position:sticky;top:100px}}
+@media(min-width:1280px){nav,.js nav{font-size:.95rem;gap:14px}}
+.adepto-card img.foto-victor{height:auto;aspect-ratio:1}
