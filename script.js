@@ -23,21 +23,23 @@ document.querySelectorAll(".wa").forEach(a => {
 
 const botao = document.querySelector(".menu-btn");
 const menu = document.getElementById("menu");
-function abrirMenu(abrir) {
-  menu.classList.toggle("aberto", abrir);
-  botao.setAttribute("aria-expanded", abrir);
-  botao.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
-  document.body.style.overflow = abrir ? "hidden" : "";
-}
-botao.addEventListener("click", () => abrirMenu(!menu.classList.contains("aberto")));
-menu.addEventListener("click", e => { if (e.target.closest("a")) abrirMenu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") abrirMenu(false); });
-document.addEventListener("click", e => {
-  if (menu.classList.contains("aberto") && !menu.contains(e.target) && !botao.contains(e.target)) {
-    abrirMenu(false);
+if (botao && menu) {
+  function abrirMenu(abrir) {
+    menu.classList.toggle("aberto", abrir);
+    botao.setAttribute("aria-expanded", abrir);
+    botao.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+    document.body.style.overflow = abrir ? "hidden" : "";
   }
-});
-matchMedia("(min-width:1280px)").addEventListener("change", () => abrirMenu(false));
+  botao.addEventListener("click", () => abrirMenu(!menu.classList.contains("aberto")));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) abrirMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") abrirMenu(false); });
+  document.addEventListener("click", e => {
+    if (menu.classList.contains("aberto") && !menu.contains(e.target) && !botao.contains(e.target)) {
+      abrirMenu(false);
+    }
+  });
+  matchMedia("(min-width:1280px)").addEventListener("change", () => abrirMenu(false));
+}
 
 // acordeão: apenas uma pergunta aberta por vez
 const perguntas = document.querySelectorAll(".faq details");

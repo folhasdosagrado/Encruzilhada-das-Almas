@@ -183,3 +183,30 @@ footer{border-top:1px solid var(--latao);background:var(--preto)}
 @media(min-width:1000px){.grade.tres{grid-template-columns:repeat(3,1fr)}#sacerdote .retrato{position:sticky;top:100px}}
 @media(min-width:1280px){nav,.js nav{font-size:.95rem;gap:14px}}
 .adepto-card img.foto-victor{height:auto;aspect-ratio:1}
+
+/* Perfil individual do adepto */
+.perfil-pagina{max-width:1100px;margin:0 auto;padding:34px clamp(24px,9.5vw,100px) 52px}
+.perfil-cabecalho{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;gap:30px;margin-bottom:38px}
+.perfil-foto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--latao);outline:3px solid var(--sangue)}
+.perfil-apresentacao .perfil-nome{margin-bottom:6px;font-size:clamp(2rem,5.2vw,2.8rem);line-height:1;text-transform:uppercase}
+.perfil-apresentacao>p{font-size:.9rem}
+.perfil-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.perfil-botoes .btn,.perfil-fallback-livros .btn{min-height:34px;padding:6px 16px;font-size:.62rem}
+.perfil-secao{margin:0 0 24px}
+.perfil-secao>h2{margin-bottom:10px;color:var(--latao);font-size:1.3rem;font-variant:small-caps}
+.perfil-secao>h2::after{content:"";display:block;width:24px;height:2px;margin-top:8px;background:var(--sangue)}
+.perfil-secao>p{margin-bottom:10px;font-size:.85rem}
+.perfil-aviso{display:flex;align-items:center;width:min(100%,300px);min-height:44px;margin:0;padding:10px 12px;border:1px solid rgba(184,146,74,.4);color:var(--pedra);font-size:.75rem;font-style:italic}
+.perfil-fallback-livros{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.perfil-fallback-livros .perfil-aviso{margin:0}
+.perfil-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--latao);color:var(--marfim);font:700 .75rem var(--t);text-decoration:none}
+.perfil-link:hover{background:var(--sangue)}
+.perfil-voltar{display:inline-flex;align-items:center;min-height:40px;color:var(--latao);font-size:.75rem}
+
+@media(max-width:520px){
+  .perfil-cabecalho{grid-template-columns:1fr;gap:24px}
+  .perfil-foto{width:min(100%,220px);margin-inline:auto}
+  .perfil-apresentacao{text-align:center}
+  .perfil-apresentacao .perfil-nome{margin-inline:auto}
+  .perfil-botoes{justify-content:center}
+}
