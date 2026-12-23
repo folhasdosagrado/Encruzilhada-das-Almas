@@ -1,7 +1,7 @@
 :root{--preto:#070709;--carvao:#141318;--marfim:#e6dfd3;--pedra:#9c968e;--latao:#b8924a;--sangue:#5c1419;--t:Cinzel,Georgia,serif;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--preto);color:var(--marfim);font:500 clamp(1.125rem,1.05rem + .3vw,1.25rem)/1.7 "Cormorant Garamond",Georgia,serif;overflow-x:clip;overflow-wrap:break-word}
+body{background-color:var(--preto);background-image:linear-gradient(rgba(7,7,9,.72),rgba(7,7,9,.72)),url("textura-site.png");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;color:var(--marfim);font:500 clamp(1.125rem,1.05rem + .3vw,1.25rem)/1.7 "Cormorant Garamond",Georgia,serif;overflow-x:clip;overflow-wrap:break-word}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--marfim);outline-offset:3px}
 h1,h2,h3,summary{font-family:var(--t);line-height:1.2;text-wrap:balance}
@@ -68,6 +68,7 @@ footer div>a{display:flex;align-items:center;min-height:44px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faixa div{animation:none}}
 
 @media(max-width:699px){
+  body{background-size:auto 100%;background-position:center top;background-attachment:scroll}
   body{font-size:clamp(1.05rem,4.6vw,1.15rem);line-height:1.62}
   .topo{min-height:68px;padding:env(safe-area-inset-top) 12px 0}
   .marca{gap:8px}
@@ -119,8 +120,8 @@ footer div>a{display:flex;align-items:center;min-height:44px}
 }
 
 /* Delimitação das seções */
-.bloco{position:relative;max-width:none;padding:clamp(72px,9vw,120px) max(22px,calc((100% - 1160px)/2));border-top:1px solid var(--latao);background:var(--preto)}
-#sacerdote,#dominios,#codice,#acesso{background:var(--carvao)}
+.bloco{position:relative;max-width:none;padding:clamp(72px,9vw,120px) max(22px,calc((100% - 1160px)/2));border-top:1px solid var(--latao);background:rgba(7,7,9,.84)}
+#sacerdote,#dominios,#codice,#acesso{background:rgba(20,19,24,.82)}
 .bloco::before{content:"✠";position:absolute;top:-23px;left:50%;transform:translateX(-50%);width:46px;height:46px;display:grid;place-items:center;background:var(--preto);border:1px solid var(--latao);outline:4px solid var(--sangue);color:var(--latao);font-size:1.3rem}
 .bloco>h2{color:var(--latao)}
 .bloco>h2::after{content:"";display:block;width:64px;height:3px;margin-top:16px;background:var(--sangue);border-bottom:1px solid var(--latao)}
