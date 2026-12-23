@@ -1,16 +1,47 @@
 // EDITE AQUI: DDI + DDD + número, somente dígitos
 const WHATSAPP = "551831710667";
 
-// EDITE AQUI: contatos do Victor da Padilha link dos livros e link do Notion (em "estudos") (links completos, com https://)
-const VICTOR = { whatsapp: "", instagram: "", livros: "", estudos: "" };
-document.querySelectorAll("[data-link]").forEach(a => {
-  const url = VICTOR[a.dataset.link];
-  if (!url) return;
-  a.href = url;
-  a.hidden = false;
-  const aviso = document.querySelector(`[data-vazio="${["estudos", "livros"].includes(a.dataset.link) ? a.dataset.link : "contatos"}"]`);
-  if (aviso) aviso.hidden = true;
-});
+// EDITE AQUI: link do Notion com os estudos (completo, com https://)
+const ESTUDOS = "";
+const estudos = document.querySelector('[data-link="estudos"]');
+if (estudos && ESTUDOS) {
+  estudos.href = ESTUDOS;
+  estudos.hidden = false;
+  document.querySelector('[data-vazio="estudos"]').hidden = true;
+}
+
+// EDITE AQUI: livros. capa = arquivo na pasta do site (ex.: "livro1.webp"); link = página de compra.
+// Sem link, o livro aparece como "Em breve". Com link, vira "Adquirir".
+const LIVROS = [
+  { titulo: "O Grimório Verde da Quimbanda", capa: "livro-grimorio-verde.webp", link: "" },
+  { titulo: "O Coração Tem Axé", capa: "livro-coracao-tem-axe.webp", link: "" },
+];
+const carrossel = document.querySelector(".carrossel");
+if (carrossel) {
+  LIVROS.forEach(({ titulo, capa, link }) => {
+    const item = document.createElement("article");
+    const imagem = document.createElement(capa ? "img" : "div");
+    imagem.className = "capa";
+    if (capa) { imagem.src = `../${capa}`; imagem.alt = `Capa de ${titulo}`; }
+    else imagem.textContent = "Capa em breve";
+    const nome = document.createElement("h3");
+    nome.textContent = titulo;
+    const acao = document.createElement(link ? "a" : "span");
+    acao.className = link ? "btn cheio" : "btn breve";
+    acao.textContent = link ? "Adquirir" : "Em breve";
+    if (link) { acao.href = link; acao.target = "_blank"; acao.rel = "noopener"; }
+    item.append(imagem, nome, acao);
+    carrossel.append(item);
+  });
+  const setas = document.querySelector(".setas");
+  setas.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) carrossel.scrollBy({ left: b.dataset.passo * 220 });
+  });
+  const ajustar = () => setas.hidden = carrossel.scrollWidth <= carrossel.clientWidth;
+  addEventListener("resize", ajustar);
+  ajustar();
+}
 
 const raiz = document.documentElement;
 raiz.classList.add("js");

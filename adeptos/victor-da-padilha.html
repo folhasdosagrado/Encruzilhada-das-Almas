@@ -12,6 +12,11 @@
 <script src="../script.js" defer></script>
 </head>
 <body>
+<header class="topo">
+<a class="marca" href="../index.html"><img src="../selo.webp" alt="" width="48" height="48"><span><strong>Encruzilhada das Almas</strong><small>Domínio de Exu Tiriri e Maria Padilha das Almas</small></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+<nav id="menu" aria-label="Principal"><a href="../index.html#templo">O Templo</a><a href="../index.html#sacerdote">O Sacerdote</a><a href="../adeptos.html" aria-current="page">Adeptos</a><a href="../index.html#fundamento">Fundamento</a><a href="../index.html#dominios">Domínios</a><a href="../index.html#codice">Códice</a><a href="../index.html#faq">Perguntas</a><a class="btn" href="../index.html#acesso">Consulta</a></nav>
+</header>
 <main class="perfil-pagina">
 <section class="perfil-cabecalho">
 <div class="perfil-foto"><img src="../victor.webp" width="1000" height="1000" alt="Retrato de Victor da Padilha"></div>
@@ -34,11 +39,9 @@
 </section>
 <section class="perfil-secao" id="livros">
 <h2>Meus livros</h2>
-<a class="btn" data-link="livros" hidden>Acessar meus livros</a>
-<div class="perfil-fallback-livros" data-vazio="livros">
-<a class="btn" href="#livros-status">Em breve</a>
-<p class="perfil-aviso" id="livros-status">Livros em breve.</p>
-</div>
+<div class="carrossel" tabindex="0" role="region" aria-label="Livros de Victor da Padilha"></div>
+<div class="setas"><button type="button" data-passo="-1" aria-label="Livro anterior">‹</button><button type="button" data-passo="1" aria-label="Próximo livro">›</button></div>
+<noscript><p class="perfil-aviso">Livros em breve.</p></noscript>
 </section>
 <section class="perfil-secao" id="estudos">
 <h2>Conteúdos de estudo</h2>
@@ -48,5 +51,6 @@
 </section>
 <a class="perfil-voltar" href="../adeptos.html#familia">Voltar para a família</a>
 </main>
+<footer><div><img src="../selo.webp" alt="" width="90" height="90" loading="lazy"><p>Encruzilhada das Almas</p></div><div><h2>Redes</h2><a href="https://www.instagram.com/_bafwa_/" target="_blank" rel="noopener noreferrer">Instagram</a><span class="breve">YouTube em breve</span></div></footer>
 </body>
 </html>
