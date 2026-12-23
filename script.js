@@ -13,12 +13,12 @@ if (estudos && ESTUDOS) {
 // EDITE AQUI: livros. capa = arquivo na pasta do site (ex.: "livro1.webp"); link = página de compra.
 // Sem link, o livro aparece como "Em breve". Com link, vira "Adquirir".
 const LIVROS = [
-  { titulo: "O Grimório Verde da Quimbanda", capa: "livro-grimorio-verde.webp", link: "" },
+  { titulo: "O Grimório Verde da Quimbanda", autor: "Victor L. Starck", capa: "livro-grimorio-verde.webp", link: "" },
   { titulo: "O Coração Tem Axé", capa: "livro-coracao-tem-axe.webp", link: "" },
 ];
 const carrossel = document.querySelector(".carrossel");
-if (carrossel) {
-  LIVROS.forEach(({ titulo, capa, link }) => {
+if (carrossel && !carrossel.children.length) {
+  LIVROS.forEach(({ titulo, autor, capa, link }) => {
     const item = document.createElement("article");
     const imagem = document.createElement(capa ? "img" : "div");
     imagem.className = "capa";
@@ -26,14 +26,22 @@ if (carrossel) {
     else imagem.textContent = "Capa em breve";
     const nome = document.createElement("h3");
     nome.textContent = titulo;
+    const dados = [];
+    if (autor) dados.push(autor);
+    dados.push(link ? "Disponível" : "Em breve");
+    const descricao = document.createElement("p");
+    descricao.className = "livro-dados";
+    descricao.textContent = dados.join(" · ");
     const acao = document.createElement(link ? "a" : "span");
     acao.className = link ? "btn cheio" : "btn breve";
     acao.textContent = link ? "Adquirir" : "Em breve";
     if (link) { acao.href = link; acao.target = "_blank"; acao.rel = "noopener noreferrer"; }
-    item.append(imagem, nome, acao);
+    item.append(imagem, nome, descricao, acao);
     carrossel.append(item);
   });
-  const setas = document.querySelector(".setas");
+}
+const setas = document.querySelector(".setas");
+if (carrossel && setas) {
   setas.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (b) carrossel.scrollBy({ left: b.dataset.passo * 220 });
