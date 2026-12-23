@@ -29,7 +29,7 @@ if (carrossel) {
     const acao = document.createElement(link ? "a" : "span");
     acao.className = link ? "btn cheio" : "btn breve";
     acao.textContent = link ? "Adquirir" : "Em breve";
-    if (link) { acao.href = link; acao.target = "_blank"; acao.rel = "noopener"; }
+    if (link) { acao.href = link; acao.target = "_blank"; acao.rel = "noopener noreferrer"; }
     item.append(imagem, nome, acao);
     carrossel.append(item);
   });
@@ -49,7 +49,7 @@ raiz.classList.add("js");
 document.querySelectorAll(".wa").forEach(a => {
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;
   a.target = "_blank";
-  a.rel = "noopener";
+  a.rel = "noopener noreferrer";
 });
 
 const botao = document.querySelector(".menu-btn");

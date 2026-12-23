@@ -1,7 +1,7 @@
 :root{--preto:#070709;--carvao:#141318;--marfim:#e6dfd3;--pedra:#9c968e;--latao:#b8924a;--sangue:#5c1419;--t:Cinzel,Georgia,serif;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden}
-body{background:var(--preto);color:var(--marfim);font:500 clamp(1.125rem,1.05rem + .3vw,1.25rem)/1.7 "Cormorant Garamond",Georgia,serif;overflow-x:hidden;overflow-wrap:break-word}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--preto);color:var(--marfim);font:500 clamp(1.125rem,1.05rem + .3vw,1.25rem)/1.7 "Cormorant Garamond",Georgia,serif;overflow-x:clip;overflow-wrap:break-word}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--marfim);outline-offset:3px}
 h1,h2,h3,summary{font-family:var(--t);line-height:1.2;text-wrap:balance}
@@ -205,3 +205,10 @@ footer .breve{display:flex;align-items:center;min-height:44px}
 .btn.breve{border-style:dashed;color:var(--pedra);background:none;cursor:default}
 .setas{display:flex;gap:8px}
 .setas button{width:44px;height:44px;background:none;border:1px solid var(--latao);color:var(--marfim);font-size:1.4rem;cursor:pointer}
+
+/* Celular */
+h1 span{font-size:max(.9rem,.28em)}
+main>.bloco:first-child::before{display:none}
+.perfil-voltar{min-height:44px;font-size:.9rem}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.topo{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
